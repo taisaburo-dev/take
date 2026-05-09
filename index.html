@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>トイハンター | おもちゃ・ゲーム・トレカ 出張買取</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-muted: #8b949e;
+      --accent: #f78166;
+      --accent2: #ffa657;
+      --blue: #58a6ff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 4rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(247,129,102,0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(247,129,102,0.15);
+      border: 1px solid rgba(247,129,102,0.4);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.1s forwards;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 900;
+      color: #f0f6fc;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.2s forwards;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.3s forwards;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.4s forwards;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #0d1117;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+
+    .btn-secondary {
+      display: inline-block;
+      background: transparent;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    section { padding: 5rem 1.5rem; }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 900;
+      color: #f0f6fc;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 3rem;
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .item-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .item-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .item-name { font-weight: 700; color: #f0f6fc; margin-bottom: 0.4rem; }
+    .item-detail { font-size: 0.82rem; color: var(--text-muted); }
+
+    .flow-steps { display: flex; flex-direction: column; gap: 1rem; }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #0d1117;
+      font-weight: 900;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-title { font-weight: 700; color: #f0f6fc; margin-bottom: 0.25rem; }
+    .step-desc { font-size: 0.88rem; color: var(--text-muted); }
+
+    .merits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .merit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .merit-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+    .merit-title { font-weight: 700; color: #f0f6fc; margin-bottom: 0.4rem; }
+    .merit-desc { font-size: 0.85rem; color: var(--text-muted); }
+
+    .divider { border: none; border-top: 1px solid var(--border); }
+
+    .cta-section {
+      text-align: center;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .cta-section .section-title { margin-bottom: 0.75rem; }
+    .cta-section .section-desc { margin-bottom: 2rem; }
+
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .contact-item { display: flex; align-items: center; gap: 0.5rem; color: var(--text-muted); font-size: 0.9rem; }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(13,17,23,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo { font-weight: 900; font-size: 1.1rem; color: #f0f6fc; text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 6rem 1.25rem 3rem; }
+      .items-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">Toy<span>Hunter</span></a>
+    <a href="#contact" class="nav-link">無料査定する →</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge">出張買取サービス</div>
+    <h1>おもちゃを<br><span>高く売ろう。</span></h1>
+    <p class="hero-sub">おもちゃ・ゲーム・トレカ専門。<br>自宅まで伺い、その場で現金お渡し。</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">無料査定を申し込む</a>
+      <a href="#flow" class="btn-secondary">利用の流れを見る</a>
+    </div>
+  </section>
+
+  <section id="items">
+    <div class="container">
+      <p class="section-label">Buy Items</p>
+      <h2 class="section-title">こんなもの買い取ります</h2>
+      <p class="section-desc">メインはおもちゃ！ゲームやトレカもまとめてどうぞ。</p>
+      <div class="items-grid">
+        <div class="item-card">
+          <div class="item-icon">🧸</div>
+          <div class="item-name">おもちゃ全般</div>
+          <div class="item-detail">フィギュア・プラモ・ミニカー<br>ぬいぐるみ・レゴ など</div>
+        </div>
+        <div class="item-card">
+          <div class="item-icon">🎮</div>
+          <div class="item-name">ゲーム</div>
+          <div class="item-detail">ソフト・ハード・周辺機器<br>レトロゲームも歓迎</div>
+        </div>
+        <div class="item-card">
+          <div class="item-icon">🃏</div>
+          <div class="item-name">トレーディングカード</div>
+          <div class="item-detail">ポケモン・遊戯王・MTG<br>ワンピースカード など</div>
+        </div>
+        <div class="item-card">
+          <div class="item-icon">📦</div>
+          <div class="item-name">まとめ売り歓迎</div>
+          <div class="item-detail">大量でも大丈夫。<br>段ボール何箱でもOK</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="merit">
+    <div class="container">
+      <p class="section-label">Why Us</p>
+      <h2 class="section-title">選ばれる3つの理由</h2>
+      <p class="section-desc">重い荷物を運ぶ手間も、店舗に行く手間も、一切なし。</p>
+      <div class="merits-grid">
+        <div class="merit-card">
+          <div class="merit-icon">🚗</div>
+          <div class="merit-title">自宅まで出張</div>
+          <div class="merit-desc">重い荷物を持ち込む必要なし。ご自宅まで無料で伺います。</div>
+        </div>
+        <div class="merit-card">
+          <div class="merit-icon">💴</div>
+          <div class="merit-title">その場で現金払い</div>
+          <div class="merit-desc">査定後すぐに現金でお渡し。振込待ちはありません。</div>
+        </div>
+        <div class="merit-card">
+          <div class="merit-icon">🔍</div>
+          <div class="merit-title">おもちゃ専門の査定</div>
+          <div class="merit-desc">専門知識を持ったスタッフが、適正価格で査定します。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="flow">
+    <div class="container">
+      <p class="section-label">Flow</p>
+      <h2 class="section-title">ご利用の流れ</h2>
+      <p class="section-desc">お申し込みからお支払いまで、最短即日対応。</p>
+      <div class="flow-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <div class="step-title">お申し込み</div>
+            <div class="step-desc">LINEまたはお電話でご連絡ください。買取品目と大まかな量を教えていただけるとスムーズです。</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <div class="step-title">日程調整</div>
+            <div class="step-desc">ご都合のよい日時をご指定ください。土日・夜間も対応しています。</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <div class="step-title">出張・査定</div>
+            <div class="step-desc">スタッフがお伺いし、その場で査定します。査定料・出張費は一切無料です。</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div>
+            <div class="step-title">現金でお支払い</div>
+            <div class="step-desc">査定額にご納得いただければ、その場で現金をお渡しします。もちろん断ってもOK。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section" id="contact">
+    <div class="container">
+      <p class="section-label">Contact</p>
+      <h2 class="section-title">まずは無料査定</h2>
+      <p class="section-desc">「売れるかな？」と思ったらお気軽にどうぞ。<br>査定だけでも大歓迎です。</p>
+      <a href="tel:000-0000-0000" class="btn-primary" style="font-size:1.1rem; padding: 1rem 2.5rem;">
+        📞 電話で申し込む
+      </a>
+      <div class="contact-info">
+        <div class="contact-item">📞 000-0000-0000</div>
+        <div class="contact-item">🕐 受付時間 9:00〜21:00</div>
+        <div class="contact-item">📅 年中無休</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 ToyHunter. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
